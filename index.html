@@ -56,6 +56,8 @@ button{font:inherit;color:inherit}
 .go{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 26px;border:0;border-radius:999px;background:var(--marigold);color:var(--night);font-weight:600;font-size:18px;cursor:pointer;box-shadow:0 8px 24px #ffb70344;transition:transform .15s,box-shadow .15s}
 .go:hover{transform:translateY(-2px);box-shadow:0 12px 30px #ffb70366}
 .go svg{width:22px;height:22px;fill:currentColor}
+.yt-host{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none}
+.yt-host iframe{width:1px;height:1px;border:0}
 .np{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
 .screen{width:100%;aspect-ratio:16/9;min-height:200px;border-radius:16px;overflow:hidden;background:#000;border:3px solid var(--marigold);position:relative;box-shadow:0 16px 40px #0008}
 .screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -188,7 +190,7 @@ footer{background:var(--night2)}
     <div class="top">
       <a class="logo" href="#">हाईवे धुन <small>Highway Dhun</small></a>
       <nav>
-        <a href="#next">Now playing</a><a href="#genres">Moods</a><a href="#faq">FAQ</a>
+        <a href="#genres">Moods</a><a href="#faq">FAQ</a>
         <a class="ytm" id="ytmTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#ff0033" stroke-width="1.6"/><path d="M10 9v6l5-3z" fill="#ff0033"/></svg>YouTube Music</a>
       </nav>
     </div>
@@ -247,13 +249,6 @@ footer{background:var(--night2)}
 <div class="wrap"><!-- AD SLOT 1: paste an <ins class="adsbygoogle"> unit inside --><div class="ad-slot" id="ad-top"></div></div>
 
 <main class="wrap">
-  <section id="next">
-    <h2 class="sec-h"><span>Now playing</span><small id="qInfo"></small></h2>
-    <div class="np">
-      <div class="screen"><div id="yt"></div><div class="cover" id="cover">Loading player…</div></div>
-      <div class="queue" id="queue"><div class="empty">The song list appears here once the player loads.</div></div>
-    </div>
-  </section>
 
   <section id="genres">
     <h2 class="sec-h">Pick your <span>mood</span></h2>
@@ -294,6 +289,7 @@ footer{background:var(--night2)}
 </footer>
 
 <!-- ===== slim sticky player bar ===== -->
+<div class="yt-host" aria-hidden="true"><div id="yt"></div></div>
 <div class="bar" role="region" aria-label="Music player">
   <input type="range" class="prog" id="prog" min="0" max="1000" value="0" aria-label="Seek">
   <button class="info" id="info" aria-label="Show current song">
@@ -369,7 +365,7 @@ footer{background:var(--night2)}
     const pl = player.getPlaylist() || [];
     const key = pl.join(",");
     const q = $("queue");
-    if (!pl.length) return;
+    if (!q || !pl.length) return;
     if (key !== lastList) {
       lastList = key; q.textContent = "";
       pl.forEach((id, i) => {
@@ -416,6 +412,7 @@ footer{background:var(--night2)}
     if (saved >= 0 && saved < PLAYLISTS.length) current = saved;
     markChip(); setYtm();
     player = new YT.Player("yt", {
+      width: 1, height: 1,
       playerVars: { listType: "playlist", list: PLAYLISTS[current].id, playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
@@ -453,7 +450,7 @@ footer{background:var(--night2)}
   $("scene").addEventListener("click", toggle);
   $("next").addEventListener("click", () => ready && player.nextVideo());
   $("prev").addEventListener("click", () => ready && player.previousVideo());
-  $("info").addEventListener("click", () => $("next").scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("info").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   $("shuffle").addEventListener("click", e => {
     if (!ready) return; shuffle = !shuffle; player.setShuffle(shuffle);
     e.currentTarget.classList.toggle("on", shuffle); e.currentTarget.setAttribute("aria-pressed", shuffle);
