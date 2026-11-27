@@ -416,7 +416,7 @@ footer{background:var(--night2)}
       playerVars: { listType: "playlist", list: PLAYLISTS[current].id, playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
-          ready = true; window.hdPlayer = player; const c = $("cover"); if (c) c.remove();
+          ready = true; const c = $("cover"); if (c) c.remove();
           const v = parseInt(store("hd_vol"), 10);
           if (v >= 0) { player.setVolume(v); $("vol").value = v; }
           player.setLoop(loop);
@@ -434,9 +434,23 @@ footer{background:var(--night2)}
 
   // progress
   const prog = $("prog");
+  let lastT = -1, inAd = false;
   setInterval(() => {
     if (!ready || dragging) return;
     const d = player.getDuration() || 0, c = player.getCurrentTime() || 0;
+    // YouTube reports "unstarted" (-1) while an ad runs, but the clock keeps moving
+    const adNow = player.getPlayerState() === -1 && c !== lastT && lastT !== -1;
+    lastT = c;
+    if (adNow !== inAd) {
+      inAd = adNow;
+      if (inAd) {
+        setPlaying(true);
+        const v = player.getVideoData() || {};
+        if (v.title) $("title").textContent = v.title;
+        $("sub").textContent = "Ad playing · your song starts right after";
+      } else updateMeta();
+    }
+    if (inAd) { prog.value = 0; prog.style.setProperty("--p", "0%"); return; }
     const p = d ? (c / d) * 1000 : 0;
     prog.value = p; prog.style.setProperty("--p", p / 10 + "%");
     prog.title = fmt(c) + " / " + fmt(d);
