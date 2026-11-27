@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Highway Dhun – Non-stop Truck Driver Songs</title>
 <meta name="description" content="Free non-stop truck driver songs: Punjabi, Hindi, Bhojpuri and 90s Bollywood highway music. No signup, no app, works on any phone.">
 <meta name="theme-color" content="#0d0a14">
@@ -10,7 +10,7 @@
 <meta property="og:description" content="Desi highway music, one tap, no signup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
 
 <!-- ============ ADS: paste your Google AdSense <script> tag here once approved ============
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -18,125 +18,56 @@
 
 <style>
 /*
-VOICE  : loud, cheerful, roadside — a painted truck at night
-IDEA   : a truck cab stereo: the truck drives only while the music plays
-PICTURE: hand-drawn truck on a night highway; wheels and road roll when playing
-COLOUR : night violet ground, marigold yellow, truck red, peacock teal accent
-TYPE   : Rozha One display + Yatra One painted lettering + Hind body
-LAYOUT : hero (title, play, video screen | truck), up-next grid, moods, FAQ, slim sticky bar
+VOICE  : loud, cheerful, roadside — one painted truck at night
+IDEA   : the truck's cargo side is a billboard, like real Indian goods trucks
+PICTURE: full-screen night highway, big truck, ad panel framed on its side
+COLOUR : night violet, marigold, truck red, peacock teal
+TYPE   : Yatra One painted lettering + Hind
 */
-:root{--night:#0d0a14;--night2:#171124;--card:#1e1630;--line:#2f2346;--marigold:#ffb703;--red:#e63946;--teal:#14b8a6;--cream:#fff4dc;--muted:#c9bfd8}
+:root{--night:#0d0a14;--line:#2f2346;--marigold:#ffb703;--red:#e63946;--teal:#14b8a6;--cream:#fff4dc;--muted:#c9bfd8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-a{color:var(--marigold)}
-h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,#120d1f 0%,#1d1333 55%,#2a1a3d 100%);color:var(--cream);font:16px/1.5 Hind,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
 button{font:inherit;color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
-.strip{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--marigold) 22px 44px,var(--teal) 44px 66px,var(--marigold) 66px 88px)}
+.strip{flex:none;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--marigold) 22px 44px,var(--teal) 44px 66px,var(--marigold) 66px 88px)}
 
-/* top */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px)}
 .logo{font-family:"Yatra One",serif;font-size:26px;color:var(--marigold);text-decoration:none;display:flex;align-items:baseline;gap:10px}
 .logo small{font-family:Hind,sans-serif;font-size:14px;color:var(--muted)}
-.top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.top nav a{color:var(--cream);text-decoration:none;font-size:15px;opacity:.85}
-.top nav a:hover{opacity:1;color:var(--marigold)}
-.ytm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:#ff0033;color:#fff!important;opacity:1!important;font-weight:600;text-decoration:none;transition:transform .15s}
+.ytm{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:999px;background:#ff0033;color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
 .ytm:hover{transform:translateY(-2px)}
 .ytm svg{width:20px;height:20px}
 
-/* hero */
-.hero{background:linear-gradient(180deg,#120d1f 0%,#1d1333 60%,#2a1a3d 100%);overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:20px 0 40px}
-.hero h1{font-size:clamp(38px,5.4vw,60px)}
-.hero h1 .hi{display:block;font-family:"Yatra One",serif;color:var(--marigold);font-size:.7em;margin-bottom:6px}
-.hero p{color:var(--muted);max-width:34em;margin:14px 0 22px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.go{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 26px;border:0;border-radius:999px;background:var(--marigold);color:var(--night);font-weight:600;font-size:18px;cursor:pointer;box-shadow:0 8px 24px #ffb70344;transition:transform .15s,box-shadow .15s}
-.go:hover{transform:translateY(-2px);box-shadow:0 12px 30px #ffb70366}
-.go svg{width:22px;height:22px;fill:currentColor}
-.yt-host{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none}
-.yt-host iframe{width:1px;height:1px;border:0}
-.np{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
-.screen{width:100%;aspect-ratio:16/9;min-height:200px;border-radius:16px;overflow:hidden;background:#000;border:3px solid var(--marigold);position:relative;box-shadow:0 16px 40px #0008}
-.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.screen .cover{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;background:radial-gradient(circle at 50% 40%,#3b2457,#120d1f)}
-.scene{width:100%;height:auto;display:block;cursor:pointer}
-.scene .wheel{transform-box:fill-box;transform-origin:center}
-.dash,.wheel,.notes,.beam{animation-play-state:paused}
+/* stage: the truck scene, sized to fit the screen above the bar */
+main{flex:1;display:grid;place-items:center;padding:0 12px 84px;min-height:0}
+.stage{position:relative;width:min(1100px,96vw,calc((100svh - 160px) * 1.6));aspect-ratio:8/5}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+
+/* ad panel = cargo side (matches rect x160..560, y92..388 in the 800x500 drawing) */
+.adpanel{position:absolute;left:20%;top:18.4%;width:50%;height:59.2%;display:grid;place-items:center;overflow:hidden;border-radius:6px;background:#fff4dc;
+  box-shadow:inset 0 0 0 4px var(--red)}
+.adpanel .ph{text-align:center;color:#3a1d1f;padding:8px}
+.adpanel .ph b{display:block;font-family:"Yatra One",serif;font-size:clamp(18px,3.4vw,40px);line-height:1.1;color:var(--red)}
+.adpanel .ph span{font-size:clamp(11px,1.4vw,15px)}
+.adpanel ins{display:block;width:100%;height:100%}
+
+.wheel{transform-box:fill-box;transform-origin:center}
+.dash,.wheel,.notes{animation-play-state:paused}
 .dash{animation:roll 1s linear infinite}
 .wheel{animation:spin .6s linear infinite}
 .notes{animation:float 2.4s ease-in-out infinite;opacity:0;transition:opacity .4s}
 .beam{opacity:.35;transition:opacity .4s}
 body.playing .dash,body.playing .wheel,body.playing .notes{animation-play-state:running}
-body.playing .notes{opacity:1}
-body.playing .beam{opacity:1}
-body.playing .truck{animation:bump .5s ease-in-out infinite}
-@keyframes roll{to{transform:translateX(-120px)}}
+body.playing .notes,body.playing .beam{opacity:1}
+@keyframes roll{to{transform:translateX(-160px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-14px)}}
-@keyframes bump{50%{transform:translateY(-2px)}}
+@keyframes float{50%{transform:translateY(-16px)}}
 
-/* sections */
-section{padding:clamp(32px,5vw,60px) 0}
-.sec-h{font-size:clamp(28px,4vw,40px);margin-bottom:20px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.sec-h span{color:var(--marigold)}
-.sec-h small{font-family:Hind,sans-serif;font-size:15px;color:var(--muted)}
+/* hidden YouTube player */
+.yt-host{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none}
+.yt-host iframe{width:1px;height:1px;border:0}
 
-/* queue */
-.queue{position:relative;background:var(--night2);border-radius:16px;padding:6px;max-height:min(440px,60vh);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3a2c52 transparent}
-.song{display:grid;grid-template-columns:28px 64px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;border:0;padding:6px 10px;background:none;border-radius:10px;cursor:pointer;text-align:left;transition:background .15s}
-.song:hover{background:#ffffff0f}
-.song:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
-.song .n{font-size:13px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
-.song img{width:64px;height:36px;border-radius:6px;object-fit:cover;background:#2a1d42}
-.song .t{font-size:15px;line-height:1.3;color:var(--cream);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.song .eq{display:none;height:18px}
-.song.cur{background:#ffb7031f}
-.song.cur .t{color:var(--marigold);font-weight:600}
-.song.cur .eq{display:flex}
-.empty{color:var(--muted);padding:24px;text-align:center}
-
-/* equalizer */
-.eq{gap:3px;align-items:end;height:24px}
-.eq i{width:5px;background:var(--marigold);border-radius:2px;height:30%;animation:eq .8s ease-in-out infinite;animation-play-state:paused}
-.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.55s}.eq i:nth-child(4){animation-delay:-.15s}
-body.playing .eq i{animation-play-state:running}
-@keyframes eq{0%,100%{height:25%}50%{height:100%}}
-
-/* moods */
-.genres{display:flex;flex-wrap:wrap;gap:12px}
-.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--marigold);background:transparent;font-weight:600;cursor:pointer;transition:background .15s,transform .15s}
-.chip:hover{transform:translateY(-2px);background:#ffb7031a}
-.chip[aria-pressed=true]{background:var(--marigold);color:var(--night)}
-.chip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.note{color:var(--muted);font-size:14px;margin-top:12px}
-
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.feat{background:var(--night2);border-radius:18px;padding:22px;border-top:6px solid var(--c);transition:transform .18s}
-.feat:hover{transform:translateY(-4px) rotate(-.5deg)}
-.feat h3{font-size:22px;margin:0 0 6px}
-.feat p{margin:0;color:var(--muted);font-size:16px}
-
-.faq details{background:var(--night2);border-radius:14px;padding:2px 20px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--marigold);font-size:24px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{margin:0 0 16px;color:var(--muted)}
-
-.ad-slot{margin:24px auto;max-width:970px;min-height:100px;border:2px dashed #ffffff22;border-radius:12px;display:grid;place-items:center;color:#ffffff44;font-size:13px}
-.ad-slot:empty::after{content:"Advertisement space"}
-
-footer{background:var(--night2)}
-.horn{text-align:center;padding:32px 16px 8px}
-.horn b{font-family:"Yatra One",serif;font-size:clamp(28px,5vw,44px);color:var(--marigold);display:block}
-.horn i{font-style:normal;color:var(--red);font-family:"Yatra One",serif;font-size:20px}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 28px;color:var(--muted);font-size:14px}
-.foot nav{display:flex;gap:18px;flex-wrap:wrap}.foot a{color:var(--muted)}
-
-/* ===== slim sticky music bar ===== */
+/* slim music bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;height:72px;background:#120d1fee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:0 16px;padding-bottom:env(safe-area-inset-bottom)}
 .prog{position:absolute;left:0;right:0;top:-7px;height:14px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
@@ -145,11 +76,11 @@ footer{background:var(--night2)}
 .prog::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--marigold);opacity:0;transition:opacity .15s}
 .prog::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--marigold)}
 .bar:hover .prog::-webkit-slider-thumb,.prog:focus-visible::-webkit-slider-thumb{opacity:1}
-.info{display:flex;align-items:center;gap:12px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.info{display:flex;align-items:center;gap:12px;overflow:hidden}
 .info img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#2a1d42;flex:none}
 .info .txt{display:flex;flex-direction:column;overflow:hidden}
 .info b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.info span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.info span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mid{display:flex;align-items:center;gap:4px}
 .ib{width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;color:var(--cream);transition:background .15s,transform .1s}
 .ib:hover{background:#ffffff14}.ib:active{transform:scale(.9)}
@@ -157,145 +88,90 @@ footer{background:var(--night2)}
 .ib svg{width:22px;height:22px;fill:currentColor}
 .ib.on{color:var(--marigold)}
 .ib.pp{width:48px;height:48px;background:var(--cream);color:var(--night)}
-.ib.pp:hover{background:#fff}
 .ib.pp svg{width:26px;height:26px}
-.right{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-.right .eq{display:flex;margin-right:6px}
+.right{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.eq{display:flex;gap:3px;align-items:end;height:22px}
+.eq i{width:5px;background:var(--marigold);border-radius:2px;height:30%;animation:eq .8s ease-in-out infinite;animation-play-state:paused}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.55s}.eq i:nth-child(4){animation-delay:-.15s}
+body.playing .eq i{animation-play-state:running}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
 .vol{width:90px;accent-color:var(--marigold)}
 .bar .ytm{min-height:36px;padding:6px 12px;font-size:14px}
 
-@media (max-width:860px){
-  .hero-grid{grid-template-columns:1fr}
-  .np{grid-template-columns:1fr}
-  .scene{order:-1;max-width:520px;margin:0 auto}
-  .feats{grid-template-columns:1fr}
-  .vol,.right .eq,.opt{display:none}
-}
+@media (max-width:860px){.vol,.eq,.opt{display:none}}
 @media (max-width:600px){
-  .top nav a:not(.ytm){display:none}
+  .top .ytm span{display:none}.top .ytm{padding:6px 10px}
+  .stage{width:min(96vw,calc((100svh - 160px) * 1.6))}
   .bar{grid-template-columns:minmax(0,1fr) auto;padding:0 10px}
-  .right{display:none}
-  .bar .hide-s{display:none}
-  .screen{width:100%}
-  .queue{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .right,.hide-s{display:none}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="strip"></div>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="top">
-      <a class="logo" href="#">हाईवे धुन <small>Highway Dhun</small></a>
-      <nav>
-        <a href="#genres">Moods</a><a href="#faq">FAQ</a>
-        <a class="ytm" id="ytmTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#ff0033" stroke-width="1.6"/><path d="M10 9v6l5-3z" fill="#ff0033"/></svg>YouTube Music</a>
-      </nav>
-    </div>
-    <div class="hero-grid">
-      <div>
-        <h1><span class="hi">ट्रक वाले गाने</span>Non-stop songs for the long road</h1>
-        <p>Punjabi, Hindi, Bhojpuri and 90s Bollywood highway music in one playlist that keeps going. One tap, no signup, no app.</p>
-        <div class="cta">
-          <button class="go" id="bigPlay"><svg viewBox="0 0 24 24" id="bigIcon"><path d="M8 5v14l11-7z"/></svg><span id="bigTxt">Start the truck</span></button>
-        </div>
-      </div>
-
-      <svg class="scene" id="scene" viewBox="0 0 600 340" role="img" aria-label="A colourful truck on a night highway. Tap to play or pause.">
-        <defs>
-          <radialGradient id="moon"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#ffd98a"/></radialGradient>
-          <linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></linearGradient>
-          <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5964"/><stop offset="1" stop-color="#b8212e"/></linearGradient>
-          <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
-          <g id="wh"><circle r="24" fill="#120d1f"/><circle r="11" fill="#ffb703"/><path d="M0-11V11M-11 0H11" stroke="#120d1f" stroke-width="3"/></g>
-        </defs>
-        <circle cx="510" cy="60" r="34" fill="url(#moon)"/>
-        <g fill="#fff4dc" opacity=".7"><circle cx="80" cy="40" r="1.6"/><circle cx="200" cy="70" r="1.2"/><circle cx="330" cy="30" r="1.8"/><circle cx="420" cy="110" r="1.2"/><circle cx="40" cy="120" r="1.2"/><circle cx="270" cy="120" r="1"/></g>
-        <path d="M0 210 Q90 150 180 195 T360 180 T600 175 V260 H0Z" fill="#2a1d42"/>
-        <path d="M0 230 Q120 190 250 225 T600 215 V260 H0Z" fill="#35255a"/>
-        <rect y="250" width="600" height="90" fill="#1a1426"/>
-        <rect y="250" width="600" height="4" fill="#ffb703" opacity=".6"/>
-        <g class="dash" fill="#fff4dc" opacity=".8">
-          <rect x="0" y="300" width="60" height="6" rx="3"/><rect x="120" y="300" width="60" height="6" rx="3"/><rect x="240" y="300" width="60" height="6" rx="3"/><rect x="360" y="300" width="60" height="6" rx="3"/><rect x="480" y="300" width="60" height="6" rx="3"/><rect x="600" y="300" width="60" height="6" rx="3"/><rect x="720" y="300" width="60" height="6" rx="3"/>
-        </g>
-        <path class="beam" d="M482 236 L600 200 L600 292 Z" fill="url(#bm)"/>
-        <ellipse cx="320" cy="294" rx="190" ry="9" fill="#000" opacity=".45"/>
-        <g class="truck">
-          <rect x="140" y="128" width="250" height="132" rx="10" fill="url(#bd)"/>
-          <rect x="140" y="128" width="250" height="16" rx="8" fill="#ffb703"/>
-          <rect x="148" y="150" width="234" height="96" rx="6" fill="none" stroke="#ffb703" stroke-width="3" stroke-dasharray="10 6"/>
-          <g fill="#ffb703"><circle cx="190" cy="198" r="16"/><circle cx="265" cy="198" r="16"/><circle cx="340" cy="198" r="16"/></g>
-          <g fill="#14b8a6"><circle cx="190" cy="198" r="7"/><circle cx="265" cy="198" r="7"/><circle cx="340" cy="198" r="7"/></g>
-          <path d="M200 128 L215 104 L232 120 L265 92 L298 120 L315 104 L330 128 Z" fill="#ffb703"/>
-          <circle cx="265" cy="92" r="5" fill="#e63946"/>
-          <path d="M392 160 H440 Q470 160 478 190 L486 228 V260 H392Z" fill="url(#cb)"/>
-          <path d="M402 170 H436 Q456 170 462 196 H402Z" fill="#c9f3ff" opacity=".85"/>
-          <rect x="392" y="148" width="62" height="12" rx="5" fill="#ffb703"/>
-          <rect x="474" y="230" width="14" height="10" rx="3" fill="#fff4dc"/>
-          <rect x="392" y="244" width="96" height="8" fill="#e63946"/>
-          <g stroke="#ffb703" stroke-width="3"><path d="M150 260v12M175 260v12M200 260v12M225 260v12"/></g>
-        </g>
-        <g transform="translate(200 270)"><g class="wheel"><use href="#wh"/></g></g>
-        <g transform="translate(330 270)"><g class="wheel"><use href="#wh"/></g></g>
-        <g transform="translate(450 270)"><g class="wheel"><use href="#wh"/></g></g>
-        <g class="notes" font-family="serif" font-size="30"><text x="420" y="122" fill="#14b8a6">♪</text><text x="462" y="140" fill="#ffb703">♫</text><text x="160" y="112" fill="#ffb703">♪</text></g>
-      </svg>
-    </div>
-  </div>
+<header class="top">
+  <a class="logo" href="./">हाईवे धुन <small>Highway Dhun</small></a>
+  <a class="ytm" id="ytmTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#ff0033" stroke-width="1.6"/><path d="M10 9v6l5-3z" fill="#ff0033"/></svg><span>YouTube Music</span></a>
 </header>
 
-<div class="wrap"><!-- AD SLOT 1: paste an <ins class="adsbygoogle"> unit inside --><div class="ad-slot" id="ad-top"></div></div>
+<main>
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 800 500" role="img" aria-label="A painted truck on a night highway. Tap to play or pause.">
+      <defs>
+        <radialGradient id="moon"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#ffd98a"/></radialGradient>
+        <linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></linearGradient>
+        <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5964"/><stop offset="1" stop-color="#b8212e"/></linearGradient>
+        <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+        <g id="wh"><circle r="34" fill="#120d1f"/><circle r="16" fill="#ffb703"/><path d="M0-16V16M-16 0H16" stroke="#120d1f" stroke-width="4"/></g>
+      </defs>
+      <circle cx="700" cy="60" r="34" fill="url(#moon)"/>
+      <g fill="#fff4dc" opacity=".7"><circle cx="80" cy="40" r="1.6"/><circle cx="200" cy="70" r="1.2"/><circle cx="330" cy="30" r="1.8"/><circle cx="560" cy="50" r="1.2"/><circle cx="40" cy="140" r="1.2"/><circle cx="460" cy="20" r="1"/><circle cx="770" cy="150" r="1.4"/></g>
+      <path d="M0 330 Q120 260 240 310 T480 300 T800 290 V400 H0Z" fill="#2a1d42"/>
+      <path d="M0 360 Q160 310 330 350 T800 340 V400 H0Z" fill="#35255a"/>
+      <rect y="396" width="800" height="104" fill="#1a1426"/>
+      <rect y="396" width="800" height="4" fill="#ffb703" opacity=".6"/>
+      <g class="dash" fill="#fff4dc" opacity=".8">
+        <rect x="0" y="462" width="80" height="7" rx="3"/><rect x="160" y="462" width="80" height="7" rx="3"/><rect x="320" y="462" width="80" height="7" rx="3"/><rect x="480" y="462" width="80" height="7" rx="3"/><rect x="640" y="462" width="80" height="7" rx="3"/><rect x="800" y="462" width="80" height="7" rx="3"/><rect x="960" y="462" width="80" height="7" rx="3"/>
+      </g>
+      <path class="beam" d="M712 360 L800 320 L800 430 Z" fill="url(#bm)"/>
+      <ellipse cx="430" cy="440" rx="290" ry="12" fill="#000" opacity=".45"/>
+      <!-- cargo body (ad panel sits on top of the inner area) -->
+      <rect x="148" y="80" width="424" height="320" rx="12" fill="url(#bd)"/>
+      <path d="M220 80 L240 52 L262 70 L300 36 L338 70 L360 52 L380 80 Z" fill="#ffb703"/>
+      <circle cx="300" cy="36" r="6" fill="#e63946"/>
+      <path d="M420 80 L440 52 L462 70 L500 36 L538 70 L560 52 L566 80 Z" fill="#14b8a6"/>
+      <!-- cab -->
+      <path d="M572 200 H640 Q690 200 702 250 L712 330 V400 H572Z" fill="url(#cb)"/>
+      <path d="M586 214 H636 Q668 214 678 256 H586Z" fill="#c9f3ff" opacity=".85"/>
+      <rect x="572" y="186" width="90" height="14" rx="6" fill="#ffb703"/>
+      <rect x="700" y="340" width="16" height="12" rx="3" fill="#fff4dc"/>
+      <rect x="572" y="380" width="144" height="10" fill="#e63946"/>
+      <g stroke="#ffb703" stroke-width="4"><path d="M170 400v16M200 400v16M230 400v16M260 400v16M290 400v16"/></g>
+      <g transform="translate(240 412)"><g class="wheel"><use href="#wh"/></g></g>
+      <g transform="translate(470 412)"><g class="wheel"><use href="#wh"/></g></g>
+      <g transform="translate(650 412)"><g class="wheel"><use href="#wh"/></g></g>
+      <g class="notes" font-family="serif" font-size="40"><text x="620" y="160" fill="#14b8a6">♪</text><text x="680" y="180" fill="#ffb703">♫</text><text x="100" y="120" fill="#ffb703">♪</text></g>
+    </svg>
 
-<main class="wrap">
-
-  <section id="genres">
-    <h2 class="sec-h">Pick your <span>mood</span></h2>
-    <div class="genres" id="genreList"></div>
-    <p class="note">Each mood is a YouTube playlist. Change them in the PLAYLISTS list at the bottom of this file.</p>
-  </section>
-
-  <section>
-    <h2 class="sec-h">Made for the <span>highway</span></h2>
-    <div class="feats">
-      <div class="feat" style="--c:var(--red)"><h3>Keeps playing</h3><p>One long mix that rolls from song to song and repeats, so you're not touching the phone while you drive.</p></div>
-      <div class="feat" style="--c:var(--marigold)"><h3>Every desi flavour</h3><p>Punjabi bangers, Bhojpuri hits, Haryanvi beats and 90s Bollywood classics, the way the dhaba speakers play them.</p></div>
-      <div class="feat" style="--c:var(--teal)"><h3>Works on any phone</h3><p>A slim player bar, big buttons and nothing to install. Open the link and press play.</p></div>
+    <!-- ============ AD PANEL (truck side) — replace the placeholder with your AdSense unit, e.g.
+    <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ================================================================================================ -->
+    <div class="adpanel" id="ad-truck">
+      <div class="ph"><b>Your ad here</b><span>Advertise on the Highway Dhun truck</span></div>
     </div>
-  </section>
-
-  <div class="ad-slot" id="ad-mid"></div><!-- AD SLOT 2 -->
-
-  <section class="faq" id="faq">
-    <h2 class="sec-h">Questions from the <span>road</span></h2>
-    <details open><summary>What is Highway Dhun?</summary><p>A free web player for the songs you hear in trucks, buses and dhabas across India. It plays a hand-picked playlist in one tap.</p></details>
-    <details><summary>Can I listen without ads?</summary><p>Songs stream through YouTube, which shows its own ads on some videos. If you have YouTube Premium, tap the YouTube Music button to play the same playlist ad-free in the YouTube Music app.</p></details>
-    <details><summary>Does it work on mobile?</summary><p>Yes, it's built for phones first. Keep the screen on while it plays, because some phones pause YouTube when the screen locks.</p></details>
-    <details><summary>Where does the music come from?</summary><p>All songs stream from YouTube through its official embedded player. We don't host or download any music.</p></details>
-    <details><summary>Can I suggest a song?</summary><p>Yes, write to us from the contact link below and we'll look at adding it to the mix.</p></details>
-  </section>
+  </div>
 </main>
 
-<div class="wrap"><div class="ad-slot" id="ad-bottom"></div></div><!-- AD SLOT 3 -->
-
-<footer>
-  <div class="strip"></div>
-  <div class="horn"><b>Horn OK Please</b><i>बुरी नज़र वाले तेरा मुँह काला</i></div>
-  <div class="wrap foot">
-    <span>© <span id="yr"></span> Highway Dhun · Music streams from YouTube</span>
-    <nav><a href="privacy.html">Privacy policy</a><a href="mailto:hello@example.com">Contact: hello@example.com</a></nav>
-  </div>
-</footer>
-
-<!-- ===== slim sticky player bar ===== -->
 <div class="yt-host" aria-hidden="true"><div id="yt"></div></div>
+
 <div class="bar" role="region" aria-label="Music player">
   <input type="range" class="prog" id="prog" min="0" max="1000" value="0" aria-label="Seek">
-  <button class="info" id="info" aria-label="Show current song">
+  <div class="info">
     <img id="thumb" alt="" hidden>
     <span class="txt"><b id="title">Highway Dhun</b><span id="sub">Tap play to start</span></span>
-  </button>
+  </div>
   <div class="mid">
     <button class="ib opt" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2-3.2-3Z"/></svg></button>
     <button class="ib hide-s" id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
@@ -313,128 +189,56 @@ footer{background:var(--night2)}
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 {
-  /* ====== EDIT THESE: your YouTube playlist IDs (the part after list= in the URL) ====== */
-  const PLAYLISTS = [
-    { name: "Truck Wala Mix", id: "PLgObA3pAqvOh87Z03QG8Z4xE-uqlAWSBy" }
-    // { name: "Punjabi",   id: "PL..." },
-    // { name: "Bhojpuri",  id: "PL..." },
-    // { name: "90s Hindi", id: "PL..." },
-  ];
+  /* ====== EDIT: your YouTube playlist ID (the part after list= in the URL) ====== */
+  const PLAYLIST_ID = "PLgObA3pAqvOh87Z03QG8Z4xE-uqlAWSBy";
 
   const $ = s => document.getElementById(s);
   const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
-  const titles = {};               // videoId -> title cache
-  let player, ready = false, current = 0, dragging = false, shuffle = false, loop = true, lastList = "";
+  let player, ready = false, dragging = false, shuffle = false, loop = true, lastT = -1, inAd = false;
 
-  const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const thumb = id => "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg";
-  const ytmUrl = () => "https://music.youtube.com/playlist?list=" + encodeURIComponent(PLAYLISTS[current].id);
+  $("ytmTop").href = $("ytmBar").href = "https://music.youtube.com/playlist?list=" + encodeURIComponent(PLAYLIST_ID);
 
-  $("yr").textContent = new Date().getFullYear();
-
-  function setYtm() { $("ytmTop").href = $("ytmBar").href = ytmUrl(); }
-
-  // mood chips
-  const glist = $("genreList");
-  PLAYLISTS.forEach((p, i) => {
-    const b = document.createElement("button");
-    b.className = "chip"; b.textContent = p.name;
-    b.addEventListener("click", () => loadPlaylist(i));
-    glist.appendChild(b);
-  });
-  const markChip = () => [...glist.children].forEach((c, j) => c.setAttribute("aria-pressed", j === current));
-
-  function loadPlaylist(i) {
-    current = i; markChip(); setYtm(); store("hd_pl", i);
-    if (ready) player.loadPlaylist({ listType: "playlist", list: PLAYLISTS[i].id, index: 0 });
-  }
-
-  // fetch song titles (best effort) via YouTube oEmbed
-  async function getTitle(id) {
-    if (titles[id]) return titles[id];
-    try {
-      const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id));
-      if (r.ok) { const j = await r.json(); titles[id] = j.title; return j.title; }
-    } catch (e) {}
-    return null;
-  }
-
-  // Up next grid
-  function renderQueue() {
-    const pl = player.getPlaylist() || [];
-    const key = pl.join(",");
-    const q = $("queue");
-    if (!q || !pl.length) return;
-    if (key !== lastList) {
-      lastList = key; q.textContent = "";
-      pl.forEach((id, i) => {
-        const b = document.createElement("button");
-        b.className = "song"; b.dataset.i = i;
-        b.innerHTML = '<span class="n"></span><img loading="lazy" alt=""><span class="t"></span><span class="eq"><i></i><i></i><i></i><i></i></span>';
-        b.querySelector(".n").textContent = i + 1;
-        b.querySelector("img").src = thumb(id);
-        const t = b.querySelector(".t"); t.textContent = titles[id] || "Song " + (i + 1);
-        if (!titles[id] && i < 60) getTitle(id).then(x => { if (x) t.textContent = x; });
-        b.addEventListener("click", () => { player.playVideoAt(i); });
-        q.appendChild(b);
-      });
-      $("qInfo").textContent = pl.length + " songs · " + PLAYLISTS[current].name;
-    }
-    const idx = player.getPlaylistIndex();
-    [...q.children].forEach(c => c.classList.toggle("cur", +c.dataset.i === idx));
-    const cur = q.querySelector(".song.cur");   // keep the current song in view inside the list only
-    if (cur) q.scrollTo({ top: cur.offsetTop - q.clientHeight / 2 + cur.offsetHeight / 2, behavior: "smooth" });
+  function setPlaying(on) {
+    document.body.classList.toggle("playing", on);
+    $("playIcon").innerHTML = on ? PAUSE : PLAY;
+    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
   }
 
   function updateMeta() {
     const d = player.getVideoData() || {};
     const pl = player.getPlaylist() || [];
-    const idx = player.getPlaylistIndex();
-    if (d.title) { $("title").textContent = d.title; document.title = d.title + " · Highway Dhun"; titles[d.video_id] = d.title; }
+    if (d.title) { $("title").textContent = d.title; document.title = d.title + " · Highway Dhun"; }
     if (d.video_id) { $("thumb").src = thumb(d.video_id); $("thumb").hidden = false; }
-    if (pl.length) $("sub").textContent = (d.author ? d.author + " · " : "") + (idx + 1) + " / " + pl.length;
-    renderQueue();
+    if (pl.length) $("sub").textContent = (d.author ? d.author + " · " : "") + (player.getPlaylistIndex() + 1) + " / " + pl.length;
     if ("mediaSession" in navigator && d.title) {
       try { navigator.mediaSession.metadata = new MediaMetadata({ title: d.title, artist: d.author || "Highway Dhun", artwork: [{ src: thumb(d.video_id), sizes: "320x180", type: "image/jpeg" }] }); } catch (e) {}
     }
   }
 
-  function setPlaying(on) {
-    document.body.classList.toggle("playing", on);
-    $("playIcon").innerHTML = $("bigIcon").innerHTML = on ? PAUSE : PLAY;
-    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
-    $("bigTxt").textContent = on ? "Pause the truck" : "Start the truck";
-  }
-
   window.onYouTubeIframeAPIReady = () => {
-    const saved = parseInt(store("hd_pl"), 10);
-    if (saved >= 0 && saved < PLAYLISTS.length) current = saved;
-    markChip(); setYtm();
     player = new YT.Player("yt", {
       width: 1, height: 1,
-      playerVars: { listType: "playlist", list: PLAYLISTS[current].id, playsinline: 1, rel: 0 },
+      playerVars: { listType: "playlist", list: PLAYLIST_ID, playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
-          ready = true; const c = $("cover"); if (c) c.remove();
+          ready = true;
           const v = parseInt(store("hd_vol"), 10);
           if (v >= 0) { player.setVolume(v); $("vol").value = v; }
           player.setLoop(loop);
-          setTimeout(() => { try { renderQueue(); } catch (e) {} }, 800);
         },
         onStateChange: e => {
           const S = YT.PlayerState;
           setPlaying(e.data === S.PLAYING || e.data === S.BUFFERING);
-          if (e.data === S.PLAYING || e.data === S.CUED || e.data === S.BUFFERING) updateMeta();
+          if (e.data === S.PLAYING || e.data === S.CUED || e.data === S.BUFFERING) { inAd = false; updateMeta(); }
         },
-        onError: () => setTimeout(() => player.nextVideo(), 1500) // skip blocked/removed videos
+        onError: () => setTimeout(() => player.nextVideo(), 1500)
       }
     });
   };
 
-  // progress
   const prog = $("prog");
-  let lastT = -1, inAd = false;
   setInterval(() => {
     if (!ready || dragging) return;
     const d = player.getDuration() || 0, c = player.getCurrentTime() || 0;
@@ -450,25 +254,20 @@ footer{background:var(--night2)}
         $("sub").textContent = "Ad playing · your song starts right after";
       } else updateMeta();
     }
-    if (inAd) { prog.value = 0; prog.style.setProperty("--p", "0%"); return; }
-    const p = d ? (c / d) * 1000 : 0;
+    const p = inAd || !d ? 0 : (c / d) * 1000;
     prog.value = p; prog.style.setProperty("--p", p / 10 + "%");
-    prog.title = fmt(c) + " / " + fmt(d);
   }, 500);
   prog.addEventListener("input", () => { dragging = true; prog.style.setProperty("--p", prog.value / 10 + "%"); });
-  prog.addEventListener("change", () => { if (ready) player.seekTo(player.getDuration() * prog.value / 1000, true); dragging = false; });
+  prog.addEventListener("change", () => { if (ready && !inAd) player.seekTo(player.getDuration() * prog.value / 1000, true); dragging = false; });
 
-  const toggle = () => { if (!ready) return; player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo(); };
+  const toggle = () => { if (!ready) return; const s = player.getPlayerState(); (s === YT.PlayerState.PLAYING || inAd) ? player.pauseVideo() : player.playVideo(); };
   $("play").addEventListener("click", toggle);
-  $("bigPlay").addEventListener("click", toggle);
   $("scene").addEventListener("click", toggle);
   $("next").addEventListener("click", () => ready && player.nextVideo());
   $("prev").addEventListener("click", () => ready && player.previousVideo());
-  $("info").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   $("shuffle").addEventListener("click", e => {
     if (!ready) return; shuffle = !shuffle; player.setShuffle(shuffle);
     e.currentTarget.classList.toggle("on", shuffle); e.currentTarget.setAttribute("aria-pressed", shuffle);
-    lastList = ""; setTimeout(renderQueue, 300);
   });
   $("loop").addEventListener("click", e => {
     if (!ready) return; loop = !loop; player.setLoop(loop);
@@ -477,7 +276,7 @@ footer{background:var(--night2)}
   $("vol").addEventListener("input", e => { if (ready) { player.setVolume(+e.target.value); store("hd_vol", e.target.value); } });
 
   document.addEventListener("keydown", e => {
-    if (!ready || /INPUT|TEXTAREA|BUTTON|SUMMARY|A/.test(e.target.tagName)) return;
+    if (!ready || /INPUT|TEXTAREA|BUTTON|A/.test(e.target.tagName)) return;
     if (e.code === "Space") { e.preventDefault(); toggle(); }
     if (e.code === "ArrowRight") player.nextVideo();
     if (e.code === "ArrowLeft") player.previousVideo();
