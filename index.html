@@ -416,7 +416,7 @@ footer{background:var(--night2)}
       playerVars: { listType: "playlist", list: PLAYLISTS[current].id, playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
-          ready = true; const c = $("cover"); if (c) c.remove();
+          ready = true; window.hdPlayer = player; const c = $("cover"); if (c) c.remove();
           const v = parseInt(store("hd_vol"), 10);
           if (v >= 0) { player.setVolume(v); $("vol").value = v; }
           player.setLoop(loop);
