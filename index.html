@@ -170,7 +170,7 @@ body.playing .eq i{animation-play-state:running}
   <input type="range" class="prog" id="prog" min="0" max="1000" value="0" aria-label="Seek">
   <div class="info">
     <img id="thumb" alt="" hidden>
-    <span class="txt"><b id="title">Highway Dhun</b><span id="sub">Tap play to start</span></span>
+    <span class="txt"><b id="title">Highway Dhun</b><span id="sub">Loading player…</span></span>
   </div>
   <div class="mid">
     <button class="ib opt" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4ZM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5Zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2-3.2-3Z"/></svg></button>
@@ -194,7 +194,7 @@ body.playing .eq i{animation-play-state:running}
 
   const $ = s => document.getElementById(s);
   const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
-  let player, ready = false, dragging = false, shuffle = false, loop = true, lastT = -1, inAd = false;
+  let player, ready = false, wantPlay = false, dragging = false, shuffle = false, loop = true, lastT = -1, inAd = false;
 
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const thumb = id => "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg";
@@ -227,6 +227,8 @@ body.playing .eq i{animation-play-state:running}
           const v = parseInt(store("hd_vol"), 10);
           if (v >= 0) { player.setVolume(v); $("vol").value = v; }
           player.setLoop(loop);
+          $("sub").textContent = wantPlay ? "Starting…" : "Tap play to start";
+          if (wantPlay) player.playVideo();
         },
         onStateChange: e => {
           const S = YT.PlayerState;
@@ -260,7 +262,8 @@ body.playing .eq i{animation-play-state:running}
   prog.addEventListener("input", () => { dragging = true; prog.style.setProperty("--p", prog.value / 10 + "%"); });
   prog.addEventListener("change", () => { if (ready && !inAd) player.seekTo(player.getDuration() * prog.value / 1000, true); dragging = false; });
 
-  const toggle = () => { if (!ready) return; const s = player.getPlayerState(); (s === YT.PlayerState.PLAYING || inAd) ? player.pauseVideo() : player.playVideo(); };
+  const toggle = () => {
+    if (!ready) { wantPlay = true; $("sub").textContent = "Loading player…"; return; } const s = player.getPlayerState(); (s === YT.PlayerState.PLAYING || inAd) ? player.pauseVideo() : player.playVideo(); };
   $("play").addEventListener("click", toggle);
   $("scene").addEventListener("click", toggle);
   $("next").addEventListener("click", () => ready && player.nextVideo());
